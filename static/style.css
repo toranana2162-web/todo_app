@@ -1,0 +1,1108 @@
+/* =====================================================
+   Todo App - Modern Japanese-inspired Design
+   ===================================================== */
+
+/* CSS Variables */
+:root {
+    --color-bg: #0f1419;
+    --color-bg-secondary: #1a1f26;
+    --color-bg-tertiary: #242b33;
+    --color-surface: #2a323c;
+    --color-surface-hover: #353e4a;
+    
+    --color-primary: #64b5f6;
+    --color-primary-dark: #42a5f5;
+    --color-primary-light: #90caf9;
+    
+    --color-accent: #f48fb1;
+    --color-accent-dark: #f06292;
+    
+    --color-success: #81c784;
+    --color-warning: #ffb74d;
+    --color-danger: #e57373;
+    
+    --color-text: #e8eaed;
+    --color-text-secondary: #9aa0a6;
+    --color-text-muted: #5f6368;
+    
+    --color-border: #3c4554;
+    --color-border-light: #4a5568;
+    
+    --font-main: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+    
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    
+    --transition: all 0.2s ease;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Background Pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 20% 20%, rgba(100, 181, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(244, 143, 177, 0.06) 0%, transparent 50%),
+        linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.app-header {
+    background: rgba(26, 31, 38, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.header-nav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--color-text);
+    background: var(--color-surface);
+}
+
+.nav-link.active {
+    color: var(--color-primary);
+    background: rgba(100, 181, 246, 0.1);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    width: 100%;
+}
+
+/* Page Header */
+.page-header {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.02em;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    color: var(--color-primary);
+}
+
+.back-icon {
+    font-size: 1.2rem;
+}
+
+/* Flash Messages */
+.flash-messages {
+    margin-bottom: 1.5rem;
+}
+
+.flash-message {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 0.75rem;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+.flash-success {
+    background: rgba(129, 199, 132, 0.15);
+    border: 1px solid rgba(129, 199, 132, 0.3);
+    color: var(--color-success);
+}
+
+.flash-error {
+    background: rgba(229, 115, 115, 0.15);
+    border: 1px solid rgba(229, 115, 115, 0.3);
+    color: var(--color-danger);
+}
+
+.flash-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.flash-success .flash-icon {
+    background: var(--color-success);
+    color: var(--color-bg);
+}
+
+.flash-error .flash-icon {
+    background: var(--color-danger);
+    color: var(--color-bg);
+}
+
+.flash-text {
+    flex: 1;
+}
+
+.flash-close {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: var(--transition);
+    padding: 0.25rem;
+}
+
+.flash-close:hover {
+    opacity: 1;
+}
+
+/* Todo Grid */
+.todo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Todo Card */
+.todo-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: var(--transition);
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.todo-card:hover {
+    border-color: var(--color-border-light);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.todo-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.todo-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.4;
+}
+
+.todo-due-date {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-tertiary);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.todo-due-date.overdue {
+    background: rgba(229, 115, 115, 0.15);
+    color: var(--color-danger);
+}
+
+.due-icon {
+    font-size: 0.9rem;
+}
+
+.todo-content {
+    flex: 1;
+}
+
+.todo-content p {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.todo-content .no-content {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+.todo-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.todo-meta {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.todo-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.delete-form {
+    display: inline;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--color-surface);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+}
+
+.empty-state h2 {
+    font-size: 1.5rem;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+}
+
+.btn-icon {
+    font-size: 1.1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-bg);
+    box-shadow: 0 2px 8px rgba(100, 181, 246, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(100, 181, 246, 0.4);
+}
+
+.btn-secondary {
+    background: var(--color-bg-tertiary);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-light);
+}
+
+.btn-danger {
+    background: rgba(229, 115, 115, 0.15);
+    color: var(--color-danger);
+    border: 1px solid rgba(229, 115, 115, 0.3);
+}
+
+.btn-danger:hover {
+    background: rgba(229, 115, 115, 0.25);
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+/* Form Styles */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+}
+
+.todo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--color-text);
+    font-size: 0.95rem;
+}
+
+.required {
+    color: var(--color-accent);
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.15);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-meta {
+    padding: 1rem;
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+.form-meta p {
+    margin-bottom: 0.25rem;
+}
+
+.form-meta p:last-child {
+    margin-bottom: 0;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
+/* Footer */
+.app-footer {
+    background: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-content {
+        padding: 1rem;
+    }
+    
+    .logo-text {
+        display: none;
+    }
+    
+    .main-content {
+        padding: 1.5rem 1rem;
+    }
+    
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .todo-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-container {
+        padding: 1.5rem;
+    }
+    
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .todo-card-header {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .todo-due-date {
+        align-self: flex-start;
+    }
+    
+    .todo-card-footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+    
+    .todo-meta {
+        text-align: center;
+    }
+    
+    .todo-actions {
+        justify-content: stretch;
+    }
+    
+    .todo-actions .btn {
+        flex: 1;
+    }
+}
+
+/* =====================================================
+   完了機能のスタイル
+   ===================================================== */
+
+/* セクションヘッダー */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    margin-top: 2rem;
+}
+
+.section-header:first-of-type {
+    margin-top: 0;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.section-icon {
+    font-size: 1.1rem;
+}
+
+.count-badge {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: 0.25rem;
+}
+
+.count-badge.completed {
+    background: var(--color-success);
+}
+
+/* チェックボックスボタン */
+.toggle-form {
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--color-border-light);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.checkbox-btn:hover {
+    border-color: var(--color-primary);
+    background: rgba(100, 181, 246, 0.1);
+}
+
+.checkbox-btn.checked {
+    border-color: var(--color-success);
+    background: var(--color-success);
+}
+
+.checkbox-btn.checked:hover {
+    border-color: var(--color-success);
+    background: rgba(129, 199, 132, 0.7);
+}
+
+.checkbox-icon {
+    font-size: 0.9rem;
+    color: var(--color-bg);
+    font-weight: bold;
+}
+
+/* Todoカードヘッダーの調整 */
+.todo-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.todo-header-content {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* 完了日時 */
+.todo-completed-at {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--color-success);
+    background: rgba(129, 199, 132, 0.1);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.completed-icon {
+    font-size: 0.85rem;
+}
+
+/* 完了済みTodoカード */
+.todo-card.completed {
+    opacity: 0.7;
+    background: var(--color-bg-tertiary);
+}
+
+.todo-card.completed:hover {
+    opacity: 0.85;
+}
+
+.todo-card.completed .todo-title {
+    text-decoration: line-through;
+    color: var(--color-text-secondary);
+}
+
+.todo-card.completed .todo-content p {
+    text-decoration: line-through;
+}
+
+/* 完了済みセクション */
+.completed-section {
+    margin-top: 2.5rem;
+}
+
+.completed-section > .section-header {
+    cursor: pointer;
+    user-select: none;
+    padding: 0.75rem 1rem;
+    margin: 0 0 1rem 0;
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.completed-section > .section-header:hover {
+    background: var(--color-surface-hover);
+}
+
+.completed-section .toggle-icon {
+    color: var(--color-text-secondary);
+    transition: transform 0.2s ease;
+}
+
+.completed-section[open] .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.completed-grid {
+    animation: fadeIn 0.3s ease;
+}
+
+/* レスポンシブ調整 */
+@media (max-width: 480px) {
+    .todo-header-content {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .todo-completed-at {
+        align-self: flex-start;
+    }
+}
+
+/* =====================================================
+   期限切れ・今日期限のスタイル
+   ===================================================== */
+
+/* タイトル行 */
+.todo-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* ステータスラベル */
+.status-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-label.overdue {
+    background: rgba(229, 115, 115, 0.2);
+    color: var(--color-danger);
+    border: 1px solid rgba(229, 115, 115, 0.4);
+}
+
+.status-label.today {
+    background: rgba(255, 183, 77, 0.2);
+    color: var(--color-warning);
+    border: 1px solid rgba(255, 183, 77, 0.4);
+}
+
+/* 期限切れカード */
+.todo-card.overdue {
+    border-color: rgba(229, 115, 115, 0.5);
+    background: linear-gradient(135deg, var(--color-surface) 0%, rgba(229, 115, 115, 0.08) 100%);
+}
+
+.todo-card.overdue:hover {
+    border-color: rgba(229, 115, 115, 0.7);
+    box-shadow: 0 4px 16px rgba(229, 115, 115, 0.2);
+}
+
+.todo-card.overdue .checkbox-btn {
+    border-color: var(--color-danger);
+}
+
+.todo-card.overdue .checkbox-btn:hover {
+    background: rgba(229, 115, 115, 0.2);
+}
+
+/* 今日期限カード */
+.todo-card.due-today {
+    border-color: rgba(255, 183, 77, 0.5);
+    background: linear-gradient(135deg, var(--color-surface) 0%, rgba(255, 183, 77, 0.08) 100%);
+}
+
+.todo-card.due-today:hover {
+    border-color: rgba(255, 183, 77, 0.7);
+    box-shadow: 0 4px 16px rgba(255, 183, 77, 0.2);
+}
+
+.todo-card.due-today .checkbox-btn {
+    border-color: var(--color-warning);
+}
+
+.todo-card.due-today .checkbox-btn:hover {
+    background: rgba(255, 183, 77, 0.2);
+}
+
+/* 期日バッジのスタイル更新 */
+.todo-due-date.overdue {
+    background: rgba(229, 115, 115, 0.15);
+    color: var(--color-danger);
+}
+
+.todo-due-date.today {
+    background: rgba(255, 183, 77, 0.15);
+    color: var(--color-warning);
+}
+
+/* レスポンシブ */
+@media (max-width: 480px) {
+    .todo-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .status-label {
+        align-self: flex-start;
+    }
+}
+
+/* =====================================================
+   検索・フィルタのスタイル
+   ===================================================== */
+
+.search-filter-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1.25rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+/* 検索ボックス */
+.search-form {
+    width: 100%;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    font-size: 1rem;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.875rem 2.5rem 0.875rem 2.75rem;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.15);
+}
+
+.search-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.search-clear {
+    position: absolute;
+    right: 0.75rem;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-tertiary);
+    border-radius: 50%;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.search-clear:hover {
+    background: var(--color-danger);
+    color: white;
+}
+
+/* フィルタボタン */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    padding: 0.5rem 1rem;
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+    border-color: var(--color-border-light);
+}
+
+.filter-btn.active {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+}
+
+/* アクティブフィルタタグ */
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.active-filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    background: rgba(100, 181, 246, 0.15);
+    border: 1px solid rgba(100, 181, 246, 0.3);
+    border-radius: var(--radius-sm);
+    color: var(--color-primary-light);
+    font-size: 0.85rem;
+}
+
+.remove-filter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: rgba(100, 181, 246, 0.2);
+    border-radius: 50%;
+    color: var(--color-primary-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.remove-filter:hover {
+    background: var(--color-danger);
+    color: white;
+}
+
+.clear-all-filters {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-left: 0.5rem;
+    transition: var(--transition);
+}
+
+.clear-all-filters:hover {
+    color: var(--color-danger);
+}
+
+/* レスポンシブ */
+@media (max-width: 600px) {
+    .search-filter-section {
+        padding: 1rem;
+    }
+    
+    .filter-buttons {
+        width: 100%;
+    }
+    
+    .filter-btn {
+        flex: 1;
+        text-align: center;
+        padding: 0.6rem 0.5rem;
+        font-size: 0.85rem;
+    }
+}
+

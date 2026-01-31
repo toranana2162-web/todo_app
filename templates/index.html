@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Todo 一覧 - Todo リスト{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">やることリスト</h1>
+    <a href="{{ url_for('add_todo') }}" class="btn btn-primary">
+        <span class="btn-icon">+</span>
+        新しいTodoを追加
+    </a>
+</div>
+
+<!-- 検索・フィルタ -->
+<div class="search-filter-section">
+    <form action="{{ url_for('index') }}" method="GET" class="search-form">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input 
+                type="text" 
+                name="q" 
+                class="search-input" 
+                placeholder="タイトル・内容を検索..."
+                value="{{ search_query or '' }}"
+            >
+            {% if search_query %}
+            <a href="{{ url_for('index', filter=filter_type) }}" class="search-clear" title="検索をクリア">×</a>
+            {% endif %}
+        </div>
+        <input type="hidden" name="filter" value="{{ filter_type or 'all' }}">
+    </form>
+    
+    <div class="filter-buttons">
+        <a href="{{ url_for('index', q=search_query, filter='all') }}" 
+           class="filter-btn {% if filter_type == 'all' or not filter_type %}active{% endif %}">
+            すべて
+        </a>
+        <a href="{{ url_for('index', q=search_query, filter='active') }}" 
+           class="filter-btn {% if filter_type == 'active' %}active{% endif %}">
+            未完了
+        </a>
+        <a href="{{ url_for('index', q=search_query, filter='today') }}" 
+           class="filter-btn {% if filter_type == 'today' %}active{% endif %}">
+            📅 今日
+        </a>
+        <a href="{{ url_for('index', q=search_query, filter='overdue') }}" 
+           class="filter-btn {% if filter_type == 'overdue' %}active{% endif %}">
+            ⚠️ 期限切れ
+        </a>
+    </div>
+</div>
+
+{% if search_query or (filter_type and filter_type != 'all') %}
+<div class="active-filters">
+    {% if search_query %}
+    <span class="active-filter-tag">
+        検索: "{{ search_query }}"
+        <a href="{{ url_for('index', filter=filter_type) }}" class="remove-filter">×</a>
+    </span>
+    {% endif %}
+    {% if filter_type and filter_type != 'all' %}
+    <span class="active-filter-tag">
+        {% if filter_type == 'active' %}未完了のみ
+        {% elif filter_type == 'today' %}今日が期日
+        {% elif filter_type == 'overdue' %}期限切れ
+        {% endif %}
+        <a href="{{ url_for('index', q=search_query, filter='all') }}" class="remove-filter">×</a>
+    </span>
+    {% endif %}
+    <a href="{{ url_for('index') }}" class="clear-all-filters">すべてクリア</a>
+</div>
+{% endif %}
+
+<!-- 未完了のTodo -->
+{% if active_todos %}
+<div class="section-header">
+    <h2 class="section-title">
+        <span class="section-icon">📋</span>
+        やること
+        <span class="count-badge">{{ active_todos|length }}</span>
+    </h2>
+</div>
+<div class="todo-grid">
+    {% for todo in active_todos %}
+    {% set today = now().strftime('%Y-%m-%d') %}
+    {% set is_overdue = todo.due_date and todo.due_date < today %}
+    {% set is_today = todo.due_date and todo.due_date == today %}
+    <article class="todo-card {% if is_overdue %}overdue{% elif is_today %}due-today{% endif %}">
+        <div class="todo-card-header">
+            <form action="{{ url_for('toggle_todo', todo_id=todo.id) }}" method="POST" class="toggle-form">
+                <button type="submit" class="checkbox-btn" title="完了にする">
+                    <span class="checkbox-icon"></span>
+                </button>
+            </form>
+            <div class="todo-header-content">
+                <div class="todo-title-row">
+                    <h2 class="todo-title">{{ todo.title }}</h2>
+                    {% if is_overdue %}
+                    <span class="status-label overdue">期限切れ</span>
+                    {% elif is_today %}
+                    <span class="status-label today">今日まで</span>
+                    {% endif %}
+                </div>
+                {% if todo.due_date %}
+                <div class="todo-due-date {% if is_overdue %}overdue{% elif is_today %}today{% endif %}">
+                    <span class="due-icon">📅</span>
+                    <span>{{ todo.due_date }}</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="todo-content">
+            {% if todo.content %}
+            <p>{{ todo.content }}</p>
+            {% else %}
+            <p class="no-content">内容なし</p>
+            {% endif %}
+        </div>
+        
+        <div class="todo-card-footer">
+            <div class="todo-meta">
+                <span class="meta-item" title="作成日時">作成: {{ todo.created_at[:10] if todo.created_at else '-' }}</span>
+            </div>
+            <div class="todo-actions">
+                <a href="{{ url_for('edit_todo', todo_id=todo.id) }}" class="btn btn-secondary btn-sm">
+                    編集
+                </a>
+                <form action="{{ url_for('delete_todo', todo_id=todo.id) }}" method="POST" class="delete-form" onsubmit="return confirm('このTodoを削除してもよろしいですか？');">
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        削除
+                    </button>
+                </form>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% elif not completed_todos %}
+<div class="empty-state">
+    {% if search_query or (filter_type and filter_type != 'all') %}
+    <div class="empty-icon">🔍</div>
+    <h2>該当するTodoがありません</h2>
+    <p>検索条件やフィルタを変更してみてください。</p>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg">
+        フィルタをクリア
+    </a>
+    {% else %}
+    <div class="empty-icon">📝</div>
+    <h2>Todoがありません</h2>
+    <p>最初のTodoを作成して、やることを管理しましょう！</p>
+    <a href="{{ url_for('add_todo') }}" class="btn btn-primary btn-lg">
+        <span class="btn-icon">+</span>
+        最初のTodoを作成
+    </a>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- 完了済みのTodo -->
+{% if completed_todos %}
+<details class="completed-section" {% if not active_todos %}open{% endif %}>
+    <summary class="section-header clickable">
+        <h2 class="section-title">
+            <span class="section-icon">✓</span>
+            完了済み
+            <span class="count-badge completed">{{ completed_todos|length }}</span>
+        </h2>
+        <span class="toggle-icon">▼</span>
+    </summary>
+    
+    <div class="todo-grid completed-grid">
+        {% for todo in completed_todos %}
+        <article class="todo-card completed">
+            <div class="todo-card-header">
+                <form action="{{ url_for('toggle_todo', todo_id=todo.id) }}" method="POST" class="toggle-form">
+                    <button type="submit" class="checkbox-btn checked" title="未完了に戻す">
+                        <span class="checkbox-icon">✓</span>
+                    </button>
+                </form>
+                <div class="todo-header-content">
+                    <h2 class="todo-title">{{ todo.title }}</h2>
+                    {% if todo.completed_at %}
+                    <div class="todo-completed-at">
+                        <span class="completed-icon">✓</span>
+                        <span>完了: {{ todo.completed_at[:16] }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="todo-content">
+                {% if todo.content %}
+                <p>{{ todo.content }}</p>
+                {% else %}
+                <p class="no-content">内容なし</p>
+                {% endif %}
+            </div>
+            
+            <div class="todo-card-footer">
+                <div class="todo-meta">
+                    <span class="meta-item" title="作成日時">作成: {{ todo.created_at[:10] if todo.created_at else '-' }}</span>
+                </div>
+                <div class="todo-actions">
+                    <form action="{{ url_for('delete_todo', todo_id=todo.id) }}" method="POST" class="delete-form" onsubmit="return confirm('このTodoを削除してもよろしいですか？');">
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            削除
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</details>
+{% endif %}
+{% endblock %}
